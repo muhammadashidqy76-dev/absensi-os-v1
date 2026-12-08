@@ -1,0 +1,19 @@
+body {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.btn-absen {
+    min-height: 3.25rem;
+    font-weight: 600;
+}
+
+.table th {
+    white-space: nowrap;
+}
