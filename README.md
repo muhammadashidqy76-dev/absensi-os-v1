@@ -35,4 +35,8 @@ Lihat `AGENTS.md` bagian "Struktur Folder".
 6 karyawan fiktif pada 2 site (lihat `database/seed.sql`).
 
 ## Tangkapan Layar
-(Tambahkan setelah aplikasi selesai.)
+1. **Halaman Absen (`public/absen.php`)**: pilihan site, dropdown karyawan terfilter, badge status harian, dan tombol besar Absen Masuk / Absen Pulang.
+2. **Halaman Riwayat (`public/riwayat.php`)**: filter tanggal awal, tanggal akhir, dan site dengan tabel responsif.
+3. **Halaman Karyawan (`public/karyawan.php`)**: daftar seluruh karyawan outsourcing beserta site penempatan.
+
+*(Tambahkan gambar tangkapan layar desktop & ponsel 360px setelah verifikasi visual di browser.)*

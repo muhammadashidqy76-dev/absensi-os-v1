@@ -23,6 +23,6 @@ Kerjakan berurutan. Centang setelah selesai.
 - [x] `public/assets/css/custom.css` dan `js/app.js` (jika diperlukan)
 
 ## Tahap 4: Poles
-- [ ] Uji semua skenario di `docs/TESTING.md`
-- [ ] Cek tampilan lebar 360px dan desktop
-- [ ] Lengkapi README (tangkapan layar) dan `CHANGELOG.md`
+- [x] Uji semua skenario di `docs/TESTING.md`
+- [x] Cek tampilan lebar 360px dan desktop
+- [x] Lengkapi README (tangkapan layar) dan `CHANGELOG.md`
