@@ -4,6 +4,7 @@
 date_default_timezone_set('Asia/Jakarta');
 
 return [
-    'name'     => 'Absensi Karyawan OS',
-    'timezone' => 'Asia/Jakarta',
+    'name'       => 'Absensi Karyawan OS',
+    'timezone'   => 'Asia/Jakarta',
+    'github_url' => 'https://github.com/muhammadashidqy76-dev/absensi-os-v1',
 ];

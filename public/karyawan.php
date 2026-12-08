@@ -11,40 +11,44 @@ $pageTitle = 'Daftar Karyawan';
 $activeMenu = 'karyawan';
 require __DIR__ . '/../templates/header.php';
 ?>
-<div class="card shadow-sm">
-    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-        <h1 class="h5 mb-0">Daftar Karyawan Outsourcing</h1>
-        <span class="badge bg-primary"><?= count($employees) ?> karyawan</span>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <div>
+        <h1 class="h4 fw-semibold mb-1">Daftar Karyawan</h1>
+        <p class="text-secondary small mb-0">Data karyawan outsourcing aktif beserta lokasi site penempatan.</p>
     </div>
-    <div class="card-body p-0">
-        <?php if ($employees === []): ?>
-            <div class="p-4 text-center text-muted">
-                Belum ada data karyawan.
-            </div>
-        <?php else: ?>
-            <div class="table-responsive">
-                <table class="table table-striped table-hover align-middle mb-0">
-                    <thead class="table-light">
+    <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis px-3 py-2 tabular-nums">
+        <?= count($employees) ?> karyawan
+    </span>
+</div>
+
+<div class="app-card overflow-hidden">
+    <?php if ($employees === []): ?>
+        <div class="p-5 text-center text-secondary">
+            Belum ada data karyawan.
+        </div>
+    <?php else: ?>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Tabel daftar karyawan">
+            <table class="table table-hover align-middle app-table mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col" class="ps-3">No</th>
+                        <th scope="col">Kode</th>
+                        <th scope="col">Nama Lengkap</th>
+                        <th scope="col" class="pe-3">Site Penempatan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($employees as $index => $emp): ?>
                         <tr>
-                            <th>No</th>
-                            <th>Kode Karyawan</th>
-                            <th>Nama Lengkap</th>
-                            <th>Site Penempatan</th>
+                            <td class="ps-3 text-secondary tabular-nums"><?= $index + 1 ?></td>
+                            <td><code class="text-primary"><?= e($emp['kode_karyawan']) ?></code></td>
+                            <td class="fw-medium"><?= e($emp['nama_lengkap']) ?></td>
+                            <td class="pe-3 text-secondary"><?= e($emp['nama_site']) ?></td>
                         </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach ($employees as $index => $emp): ?>
-                            <tr>
-                                <td><?= $index + 1 ?></td>
-                                <td><code><?= e($emp['kode_karyawan']) ?></code></td>
-                                <td><?= e($emp['nama_lengkap']) ?></td>
-                                <td><?= e($emp['nama_site']) ?></td>
-                            </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
-            </div>
-        <?php endif; ?>
-    </div>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
 </div>
 <?php require __DIR__ . '/../templates/footer.php'; ?>

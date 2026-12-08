@@ -1,19 +1,188 @@
+:root {
+    --app-bg: #f6f8fb;
+    --app-surface: #ffffff;
+    --app-border: rgba(15, 23, 42, 0.08);
+    --app-text: #0f172a;
+    --app-muted: #64748b;
+    --app-accent: #2563eb;
+    --app-accent-soft: rgba(37, 99, 235, 0.1);
+}
+
+html {
+    scrollbar-gutter: stable;
+}
+
 body {
-    background-color: #f8f9fa;
-    min-height: 100vh;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-block-size: 100dvh;
     display: flex;
     flex-direction: column;
+    -webkit-font-smoothing: antialiased;
 }
 
 main {
     flex: 1;
 }
 
-.btn-absen {
-    min-height: 3.25rem;
+/* Navbar minimalis dengan efek blur ringan */
+.app-navbar {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--app-border);
+}
+
+.app-brand-logo {
+    inline-size: 2.125rem;
+    block-size: 2.125rem;
+    border-radius: 0.5rem;
+    object-fit: cover;
+    border: 1px solid var(--app-border);
+    flex-shrink: 0;
+}
+
+.app-nav-link {
+    border-radius: 0.5rem;
+    padding-inline: 0.875rem !important;
+    padding-block: 0.45rem !important;
+    color: var(--app-muted);
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-nav-link:hover {
+    color: var(--app-text);
+    background-color: rgba(15, 23, 42, 0.04);
+}
+
+.app-nav-link[aria-current="page"] {
+    color: var(--app-accent);
+    background-color: var(--app-accent-soft);
     font-weight: 600;
 }
 
-.table th {
+/* Kartu modern minimalis */
+.app-card {
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+}
+
+.app-card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--app-border);
+    padding: 1.125rem 1.25rem;
+}
+
+.app-card-body {
+    padding: 1.25rem;
+}
+
+/* Form kontrol & tombol */
+.form-select,
+.form-control {
+    border-radius: 0.625rem;
+    border-color: rgba(15, 23, 42, 0.14);
+    padding-block: 0.575rem;
+}
+
+.form-select:focus,
+.form-control:focus {
+    border-color: var(--app-accent);
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+.btn {
+    border-radius: 0.625rem;
+    font-weight: 500;
+}
+
+.btn-absen {
+    min-block-size: 3.35rem;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.btn-absen:hover {
+    transform: translateY(-1px);
+}
+
+.btn-absen:active {
+    transform: translateY(0);
+}
+
+/* Panel status karyawan */
+.status-panel {
+    background-color: var(--app-bg);
+    border: 1px solid var(--app-border);
+    border-radius: 0.875rem;
+    padding: 1rem 1.125rem;
+}
+
+.avatar-initials {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: 999px;
+    background-color: var(--app-accent-soft);
+    color: var(--app-accent);
+    font-weight: 700;
+    font-size: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.live-dot {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 999px;
+    background-color: #16a34a;
+    display: inline-block;
+}
+
+/* Tabel modern */
+.app-table thead th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--app-muted);
+    background-color: #f8fafc;
+    border-bottom: 1px solid var(--app-border);
+    padding-block: 0.75rem;
     white-space: nowrap;
+}
+
+.app-table tbody td {
+    padding-block: 0.8rem;
+    border-color: var(--app-border);
+}
+
+.app-footer {
+    border-top: 1px solid var(--app-border);
+    background-color: transparent;
+    color: var(--app-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-nav-link,
+    .btn-absen {
+        transition: none;
+    }
+
+    .btn-absen:hover {
+        transform: none;
+    }
 }
